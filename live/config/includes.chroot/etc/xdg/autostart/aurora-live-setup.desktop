@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Aurora live setup
+Exec=/usr/local/bin/aurora-live-setup
+OnlyShowIn=XFCE;
+NoDisplay=true
+X-GNOME-Autostart-enabled=true

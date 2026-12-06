@@ -1,0 +1,27 @@
+#!/bin/sh
+# Roda no login da sessão live: cria o atalho "Instalar Aurora OS" na área
+# de trabalho. Em sistema instalado (sem mídia live) sai sem fazer nada.
+[ -d /run/live/medium ] || [ -d /lib/live/mount/medium ] || exit 0
+
+xdg-user-dirs-update 2>/dev/null || true
+DESK="$(xdg-user-dir DESKTOP 2>/dev/null || echo "$HOME/Desktop")"
+mkdir -p "$DESK"
+DEST="$DESK/instalar-aurora.desktop"
+
+cat > "$DEST" <<DESKTOP
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Instalar Aurora OS
+Comment=Instalar o sistema neste computador ou máquina virtual
+Icon=calamares
+Exec=sudo -E calamares
+Terminal=false
+Categories=System;
+DESKTOP
+
+chmod +x "$DEST"
+# XFCE só confia no atalho com este checksum
+gio set "$DEST" metadata::xfce-exe-checksum \
+    "$(sha256sum "$DEST" | cut -d' ' -f1)" 2>/dev/null || true
+exit 0

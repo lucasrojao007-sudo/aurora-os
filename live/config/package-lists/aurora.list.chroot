@@ -1,0 +1,104 @@
+# ===== Sistema live =====
+live-boot
+live-config
+live-config-systemd
+sudo
+locales
+console-setup
+keyboard-configuration
+tzdata
+
+# ===== Desktop (XFCE: leve, rápido em VM) =====
+xserver-xorg
+x11-xserver-utils
+dbus-x11
+xfce4
+xfce4-terminal
+xfce4-whiskermenu-plugin
+xfce4-power-manager
+xfce4-screenshooter
+xfce4-taskmanager
+xfce4-pulseaudio-plugin
+thunar
+thunar-volman
+thunar-archive-plugin
+gvfs
+gvfs-backends
+gvfs-fuse
+mousepad
+ristretto
+atril
+file-roller
+lightdm
+lightdm-gtk-greeter
+librsvg2-common
+adwaita-icon-theme
+xdg-user-dirs
+xdg-utils
+
+# ===== Rede e áudio =====
+network-manager
+network-manager-gnome
+pipewire-audio
+wireplumber
+pavucontrol
+
+# ===== Aplicativos =====
+firefox-esr
+firefox-esr-l10n-pt-br
+fonts-noto
+fonts-noto-color-emoji
+fonts-dejavu
+gparted
+
+# ===== Ferramentas =====
+curl
+wget
+git
+nano
+htop
+bash-completion
+unzip
+zip
+p7zip-full
+rsync
+less
+ca-certificates
+usbutils
+pciutils
+
+# ===== Instalador gráfico (Calamares) =====
+calamares
+calamares-settings-debian
+
+# ===== Bootloader e sistemas de arquivos (necessários p/ instalar) =====
+grub-common
+grub-pc-bin
+grub-efi-amd64-bin
+grub-efi-amd64-signed
+shim-signed
+efibootmgr
+os-prober
+parted
+gdisk
+dosfstools
+mtools
+e2fsprogs
+btrfs-progs
+xfsprogs
+ntfs-3g
+exfatprogs
+lvm2
+cryptsetup
+
+# ===== Integração com máquinas virtuais =====
+# QEMU/KVM, virt-manager, GNOME Boxes, Proxmox
+qemu-guest-agent
+spice-vdagent
+# VMware Workstation/Player/Fusion/ESXi
+open-vm-tools
+open-vm-tools-desktop
+# Hyper-V
+hyperv-daemons
+# (VirtualBox: o kernel já traz vboxguest/vmwgfx; Guest Additions opcionais
+#  via INCLUDE_VBOX_GUEST=1 em config.env)

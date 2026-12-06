@@ -1,0 +1,25 @@
+#!/bin/bash
+# Identidade visual/textual do sistema
+set -eu
+# shellcheck disable=SC1091
+. /usr/lib/aurora/build.env
+
+# /etc/os-release (mantém ID=debian para compatibilidade com ferramentas)
+if [ -f /usr/lib/os-release ]; then
+    sed -i "s|^PRETTY_NAME=.*|PRETTY_NAME=\"${OS_NAME} ${OS_VERSION}\"|" /usr/lib/os-release
+    {
+        echo "VARIANT=\"${OS_NAME}\""
+        echo "VARIANT_ID=${OS_ID}"
+        echo "AURORA_VERSION=${OS_VERSION}"
+    } >> /usr/lib/os-release
+fi
+
+printf '%s %s \\n \\l\n\n' "${OS_NAME}" "${OS_VERSION}" > /etc/issue
+printf '%s %s\n' "${OS_NAME}" "${OS_VERSION}" > /etc/issue.net
+
+cat > /etc/motd <<MOTD
+
+  ${OS_NAME} ${OS_VERSION} - baseado em Linux (Debian)
+  Documentação e código: veja o README do projeto.
+
+MOTD

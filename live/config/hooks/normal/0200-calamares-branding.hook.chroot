@@ -1,0 +1,11 @@
+#!/bin/bash
+# Troca o nome "Debian" por Aurora OS no instalador (melhor esforço)
+set -u
+# shellcheck disable=SC1091
+. /usr/lib/aurora/build.env
+
+for f in /etc/calamares/branding/*/branding.desc; do
+    [ -f "$f" ] || continue
+    sed -i -E "s/^(\s*(productName|shortProductName|versionedName|shortVersionedName|bootloaderEntryName):\s*).*/\1${OS_NAME}/" "$f" || true
+done
+exit 0
