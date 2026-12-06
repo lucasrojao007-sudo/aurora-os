@@ -1,11 +1,23 @@
 #!/bin/bash
-# Troca o nome "Debian" por Aurora OS no instalador (melhor esforço)
+# Identidade do Aurora no instalador (melhor esforço, nunca quebra o build)
 set -u
 # shellcheck disable=SC1091
 . /usr/lib/aurora/build.env
+LOGO=/usr/share/icons/hicolor/scalable/apps/aurora-logo.svg
 
-for f in /etc/calamares/branding/*/branding.desc; do
-    [ -f "$f" ] || continue
-    sed -i -E "s/^(\s*(productName|shortProductName|versionedName|shortVersionedName|bootloaderEntryName):\s*).*/\1${OS_NAME}/" "$f" || true
+for d in /etc/calamares/branding/*/; do
+    desc="${d}branding.desc"; [ -f "$desc" ] || continue
+    sed -i -E "s/^(\s*(productName|shortProductName|versionedName|shortVersionedName|bootloaderEntryName):\s*).*/\1${OS_NAME}/" "$desc" || true
+    sed -i -E \
+      -e 's/^(\s*sidebarBackground:\s*).*/\1"#0b1a2b"/' \
+      -e 's/^(\s*sidebarText:\s*).*/\1"#c9d7e3"/' \
+      -e 's/^(\s*sidebarTextSelect:\s*).*/\1"#00e5a0"/' \
+      -e 's/^(\s*sidebarTextHighlight:\s*).*/\1"#00e5a0"/' "$desc" || true
+    if command -v rsvg-convert >/dev/null; then
+        for key in productLogo productIcon; do
+            f=$(grep -E "^\s*${key}:" "$desc" | head -1 | sed -E 's/^[^:]*:\s*"?([^"#]*)"?.*/\1/' | xargs || true)
+            [ -n "$f" ] && rsvg-convert -w 256 -h 256 "$LOGO" -o "${d}${f}" 2>/dev/null || true
+        done
+    fi
 done
 exit 0

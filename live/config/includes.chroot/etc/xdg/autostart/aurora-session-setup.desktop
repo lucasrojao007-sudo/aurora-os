@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Aurora session setup
+Exec=/usr/local/bin/aurora-session-setup
+OnlyShowIn=XFCE;
+NoDisplay=true

@@ -1,0 +1,20 @@
+#!/bin/sh
+# Roda no 1º login de cada usuário: garante o papel de parede do Aurora em
+# qualquer monitor (físico ou virtual).
+WP=/usr/share/backgrounds/aurora/aurora.svg
+FLAG="$HOME/.config/aurora/wallpaper-set"
+[ -f "$FLAG" ] && exit 0
+sleep 3
+set_wp() { # $1 = caminho da propriedade
+    xfconf-query -c xfce4-desktop -p "$1/last-image" -n -t string -s "$WP" 2>/dev/null
+    xfconf-query -c xfce4-desktop -p "$1/image-style" -n -t int -s 5 2>/dev/null
+}
+for p in $(xfconf-query -c xfce4-desktop -l 2>/dev/null | grep 'last-image$'); do
+    set_wp "${p%/last-image}"
+done
+for m in $(xrandr --query 2>/dev/null | awk '/ connected/{print $1}'); do
+    set_wp "/backdrop/screen0/monitor$m/workspace0"
+done
+xfdesktop --reload 2>/dev/null
+mkdir -p "$HOME/.config/aurora" && touch "$FLAG"
+exit 0

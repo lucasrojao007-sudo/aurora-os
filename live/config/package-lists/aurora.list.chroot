@@ -102,3 +102,21 @@ open-vm-tools-desktop
 hyperv-daemons
 # (VirtualBox: o kernel já traz vboxguest/vmwgfx; Guest Additions opcionais
 #  via INCLUDE_VBOX_GUEST=1 em config.env)
+
+# ===== Aurora 1.1: visual, conforto e segurança =====
+gnome-themes-extra
+librsvg2-bin
+zenity
+xfce4-notifyd
+synaptic
+earlyoom
+zram-tools
+ufw
+
+# ===== Aurora 1.1: aplicativos do dia a dia =====
+libreoffice-writer
+libreoffice-calc
+libreoffice-impress
+libreoffice-gtk3
+libreoffice-l10n-pt-br
+vlc

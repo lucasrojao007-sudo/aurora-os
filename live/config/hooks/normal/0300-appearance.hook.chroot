@@ -1,0 +1,100 @@
+#!/bin/bash
+# Aparência e ajustes finos. Escolhe tema/fonte conforme o que foi instalado.
+set -u
+chmod +x /usr/local/bin/aurora-* 2>/dev/null || true
+X=/etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml
+mkdir -p "$X" /etc/skel/.config/xfce4/terminal
+
+GTK=Adwaita-dark; WM=Default; ICON=Adwaita; FONT="Noto Sans"; MONO="DejaVu Sans Mono"
+if [ -d /usr/share/themes/Greybird-dark ]; then GTK=Greybird-dark; [ -d /usr/share/themes/Greybird-dark/xfwm4 ] && WM=Greybird-dark; fi
+[ -d /usr/share/icons/Papirus-Dark ] && ICON=Papirus-Dark
+fc-list : family 2>/dev/null | grep -qiE '^Inter(,|$)' && FONT="Inter"
+fc-list : family 2>/dev/null | grep -qi '^JetBrains Mono' && MONO="JetBrains Mono"
+echo "Aparência: gtk=$GTK wm=$WM icones=$ICON fonte=$FONT mono=$MONO"
+
+cat > "$X/xsettings.xml" <<XML
+<?xml version="1.0" encoding="UTF-8"?>
+<channel name="xsettings" version="1.0">
+  <property name="Net" type="empty">
+    <property name="ThemeName" type="string" value="$GTK"/>
+    <property name="IconThemeName" type="string" value="$ICON"/>
+  </property>
+  <property name="Gtk" type="empty">
+    <property name="FontName" type="string" value="$FONT 10"/>
+    <property name="MonospaceFontName" type="string" value="$MONO 10"/>
+    <property name="CursorThemeName" type="string" value="Adwaita"/>
+  </property>
+  <property name="Xft" type="empty">
+    <property name="Antialias" type="int" value="1"/>
+    <property name="Hinting" type="int" value="1"/>
+    <property name="HintStyle" type="string" value="hintslight"/>
+    <property name="RGBA" type="string" value="rgb"/>
+  </property>
+</channel>
+XML
+
+cat > "$X/xfwm4.xml" <<XML
+<?xml version="1.0" encoding="UTF-8"?>
+<channel name="xfwm4" version="1.0">
+  <property name="general" type="empty">
+    <property name="theme" type="string" value="$WM"/>
+    <property name="title_font" type="string" value="$FONT Bold 10"/>
+    <property name="title_alignment" type="string" value="left"/>
+    <property name="button_layout" type="string" value="O|HMC"/>
+  </property>
+</channel>
+XML
+
+cat > /etc/skel/.config/xfce4/terminal/terminalrc <<RC
+[Configuration]
+FontName=$MONO 11
+ColorForeground=#d6f5e8
+ColorBackground=#07111d
+ColorCursor=#00e5a0
+ColorPalette=#1b2733;#ff6b81;#00e5a0;#ffd166;#2fd0ff;#a78bfa;#2fd0ff;#d6f5e8;#3a4a5a;#ff8fa3;#5affc8;#ffe08a;#7be0ff;#c4b5fd;#7be0ff;#ffffff
+BackgroundMode=TERMINAL_BACKGROUND_TRANSPARENT
+BackgroundDarkness=0.92
+MiscAlwaysShowTabs=FALSE
+MiscMenubarDefault=FALSE
+ScrollingBar=TERMINAL_SCROLLBAR_NONE
+MiscDefaultGeometry=100x28
+RC
+
+# tela de login
+mkdir -p /etc/lightdm
+cat > /etc/lightdm/lightdm-gtk-greeter.conf <<LD
+[greeter]
+background=/usr/share/backgrounds/aurora/aurora.svg
+theme-name=$GTK
+icon-theme-name=$ICON
+font-name=$FONT 11
+indicators=~host;~spacer;~clock;~spacer;~session;~power
+clock-format=%H:%M  %d/%m/%Y
+position=50%,center
+LD
+
+# fundo do Xfce no padrão do sistema (se o arquivo de padrão existir)
+find /etc/xdg -name xfce4-desktop.xml 2>/dev/null | while read -r f; do
+    sed -i -E '/name="last-image"/ s|value="[^"]*"|value="/usr/share/backgrounds/aurora/aurora.svg"|' "$f"
+done
+
+# terminal: prompt colorido, atalhos e comando "sobre"
+cat >> /etc/skel/.bashrc <<'RC'
+
+# --- Aurora OS ---
+PS1='\[\e[1;38;5;49m\]\u@\h\[\e[0m\]:\[\e[38;5;141m\]\w\[\e[0m\]\$ '
+alias ls='ls --color=auto'
+alias ll='ls -lah'
+alias grep='grep --color=auto'
+alias sobre='aurora-info'
+alias atualizar='sudo apt update && sudo apt full-upgrade'
+RC
+
+# memória compactada (zram) e firewall ligado
+cat > /etc/default/zramswap <<ZR
+ALGO=zstd
+PERCENT=50
+ZR
+[ -f /etc/ufw/ufw.conf ] && sed -i 's/^ENABLED=.*/ENABLED=yes/' /etc/ufw/ufw.conf
+systemctl enable ufw zramswap earlyoom 2>/dev/null || true
+exit 0

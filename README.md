@@ -94,6 +94,19 @@ Exemplos: quer LibreOffice? Adicione `libreoffice` + `libreoffice-l10n-pt-br`
 na lista. Quer GNOME no lugar do XFCE? Troque os pacotes de desktop por
 `gnome-core` e `gdm3`.
 
+## Novidades da versão 1.1
+
+- Papel de parede próprio (aurora, montanhas e lago) aplicado em qualquer monitor, também na tela de login
+- Tema escuro (Greybird-dark ou Adwaita-dark), ícones Papirus-Dark, fontes Inter e JetBrains Mono
+- Painel superior translúcido + dock inferior (Navegador, Arquivos, Terminal, Loja, Configurações)
+- Menu "Aurora" com logo próprio; instalador com cores e logo do Aurora
+- Terminal com paleta própria, prompt colorido e o comando `sobre`
+- Boas-vindas ao entrar no modo live, com botão "Instalar agora"
+- Firefox sem tela de primeira execução, abrindo a página de boas-vindas do Aurora
+- LibreOffice (Writer, Calc, Impress) e VLC; Loja de programas (Synaptic)
+- Firewall (ufw), zram e earlyoom ligados: melhor desempenho com pouca memória
+- Pacotes de visual são opcionais: se um sumir do repositório, o build continua
+
 ## 5. Problemas comuns
 
 - **Tela preta/travada no boot na VM:** no menu de boot aperte `e` (GRUB) ou

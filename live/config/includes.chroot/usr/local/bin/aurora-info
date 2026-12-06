@@ -1,0 +1,19 @@
+#!/bin/bash
+# Mostra um resumo bonito do sistema (comando: sobre)
+G=$'\e[38;5;49m'; P=$'\e[38;5;141m'; D=$'\e[2m'; R=$'\e[0m'
+. /etc/os-release
+virt=$(systemd-detect-virt 2>/dev/null || true); [ -z "$virt" ] || [ "$virt" = none ] && virt="computador real"
+mem=$(free -h | awk '/^Mem/{print $3" / "$2}')
+disk=$(df -h / | awk 'NR==2{print $3" / "$2}')
+up=$(uptime -p | sed 's/^up //')
+de="${XDG_CURRENT_DESKTOP:-XFCE}"
+printf '\n'
+printf '%s        ▄▄▄▄▄▄▄        %s%s@%s%s\n' "$G" "$P" "$USER" "$(hostname)" "$R"
+printf '%s     ▄██▀▀   ▀▀██▄     %s────────────────────%s\n' "$G" "$D" "$R"
+printf '%s   ▄██▀  ▄▄▄▄▄  ▀██▄   %sSistema   %s%s\n' "$G" "$P" "$R" "${PRETTY_NAME}"
+printf '%s  ▐██  ▄█▀   ▀█▄  ██▌  %sKernel    %s%s\n' "$G" "$P" "$R" "$(uname -r)"
+printf '%s  ▐██ ▐█   ●   █▌ ██▌  %sDesktop   %s%s\n' "$G" "$P" "$R" "$de"
+printf '%s   ▀██▄ ▀█▄▄▄█▀ ▄██▀   %sMáquina   %s%s\n' "$G" "$P" "$R" "$virt"
+printf '%s     ▀██▄▄   ▄▄██▀     %sMemória   %s%s\n' "$G" "$P" "$R" "$mem"
+printf '%s        ▀▀▀▀▀▀▀        %sDisco     %s%s\n' "$G" "$P" "$R" "$disk"
+printf '%s                       %sAtivo há  %s%s\n\n' "$G" "$P" "$R" "$up"
