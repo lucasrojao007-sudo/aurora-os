@@ -73,6 +73,7 @@ calamares-settings-debian
 
 # ===== Bootloader e sistemas de arquivos (necessários p/ instalar) =====
 grub-common
+grub2-common
 grub-pc-bin
 grub-efi-amd64-bin
 grub-efi-amd64-signed

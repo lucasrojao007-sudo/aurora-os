@@ -1,0 +1,27 @@
+#!/bin/bash
+# O helper original do Debian tenta baixar grub-pc/grub-efi da internet no meio
+# da instalação (e falha, porque a ISO não leva índices do apt).
+# Este substituto usa o GRUB que já vem dentro da ISO: funciona sem internet.
+set -u
+# shellcheck disable=SC1091
+. /usr/lib/aurora/build.env
+
+mkdir -p /usr/share/calamares/helpers
+cat > /usr/share/calamares/helpers/calamares-bootloader-config <<HELPER
+#!/bin/sh
+# Aurora OS: prepara a configuração do GRUB sem precisar de rede.
+mkdir -p /boot/grub /etc/default
+if [ ! -f /etc/default/grub ]; then
+cat > /etc/default/grub <<GRUBCFG
+GRUB_DEFAULT=0
+GRUB_TIMEOUT=5
+GRUB_DISTRIBUTOR="${OS_NAME}"
+GRUB_CMDLINE_LINUX_DEFAULT="quiet"
+GRUB_CMDLINE_LINUX=""
+GRUBCFG
+fi
+sed -i 's|^GRUB_DISTRIBUTOR=.*|GRUB_DISTRIBUTOR="${OS_NAME}"|' /etc/default/grub
+exit 0
+HELPER
+chmod +x /usr/share/calamares/helpers/calamares-bootloader-config
+exit 0
