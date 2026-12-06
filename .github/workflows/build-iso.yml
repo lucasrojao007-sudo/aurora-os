@@ -1,1 +1,51 @@
+name: Gerar ISO do Aurora OS
 
+on:
+  workflow_dispatch:        # botão "Run workflow" na aba Actions
+  push:
+    branches: [main, master]
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Baixar o projeto
+        uses: actions/checkout@v4
+
+      - name: Liberar espaço em disco
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
+
+      - name: Corrigir permissões dos scripts
+        # o upload pelo navegador do GitHub perde a permissão de executar
+        run: |
+          chmod +x build.sh build-docker.sh test-vm.sh
+          chmod +x live/auto/* live/config/hooks/normal/*
+          chmod +x live/config/includes.chroot/usr/local/bin/aurora-live-setup
+
+      - name: Compilar a ISO (Debian 13 em contêiner)
+        run: |
+          docker run --rm --privileged \
+            -e HOST_UID="$(id -u)" -e HOST_GID="$(id -g)" \
+            -v "$PWD":/work -w /work \
+            debian:trixie \
+            bash -c 'apt-get update && apt-get install -y sudo && ./build.sh'
+
+      - name: Guardar a ISO para download
+        uses: actions/upload-artifact@v4
+        with:
+          name: aurora-os-iso
+          path: out/*.iso
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+
+      - name: Guardar o log do build (ajuda a achar erros)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: live/build.log
+          if-no-files-found: ignore
