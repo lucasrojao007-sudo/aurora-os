@@ -1,0 +1,24 @@
+desktop-image: "background.png"
+desktop-color: "#050b1f"
+terminal-font: "DejaVu Sans Regular 16"
++ boot_menu {
+  left = 28%
+  top = 34%
+  width = 44%
+  height = 40%
+  item_font = "DejaVu Sans Regular 20"
+  item_color = "#c9d7e3"
+  selected_item_color = "#00e5a0"
+  item_height = 40
+  item_padding = 10
+  item_spacing = 10
+}
++ label {
+  top = 82%
+  left = 0
+  width = 100%
+  align = "center"
+  font = "DejaVu Sans Regular 16"
+  color = "#8fa1b3"
+  text = "Aurora OS   ↑ ↓ para escolher   Enter para iniciar"
+}

@@ -1,0 +1,13 @@
+#!/bin/bash
+# Gera fundo e fontes do tema do GRUB (usado no sistema instalado).
+T=/usr/share/aurora/grub-theme
+mkdir -p "$T"
+if command -v rsvg-convert >/dev/null; then
+    rsvg-convert -w 1920 -h 1080 /usr/share/backgrounds/aurora/aurora.svg -o "$T/background.png" || true
+fi
+F=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf
+if command -v grub-mkfont >/dev/null && [ -f "$F" ]; then
+    grub-mkfont -s 16 -o "$T/dejavu16.pf2" "$F" || true
+    grub-mkfont -s 20 -o "$T/dejavu20.pf2" "$F" || true
+fi
+exit 0

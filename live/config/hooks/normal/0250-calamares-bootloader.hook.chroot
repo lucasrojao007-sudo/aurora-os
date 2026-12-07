@@ -1,7 +1,6 @@
 #!/bin/bash
 # O helper original do Debian tenta baixar grub-pc/grub-efi da internet no meio
-# da instalação (e falha, porque a ISO não leva índices do apt).
-# Este substituto usa o GRUB que já vem dentro da ISO: funciona sem internet.
+# da instalação (e falha). Este substituto usa o GRUB que já vem na ISO.
 set -u
 # shellcheck disable=SC1091
 . /usr/lib/aurora/build.env
@@ -21,6 +20,14 @@ GRUB_CMDLINE_LINUX=""
 GRUBCFG
 fi
 sed -i 's|^GRUB_DISTRIBUTOR=.*|GRUB_DISTRIBUTOR="${OS_NAME}"|' /etc/default/grub
+if [ -d /usr/share/aurora/grub-theme ]; then
+    mkdir -p /boot/grub/themes/aurora
+    cp -r /usr/share/aurora/grub-theme/. /boot/grub/themes/aurora/
+    sed -i '/^GRUB_THEME=/d;/^GRUB_GFXMODE=/d;/^GRUB_DISABLE_OS_PROBER=/d' /etc/default/grub
+    echo 'GRUB_THEME="/boot/grub/themes/aurora/theme.txt"' >> /etc/default/grub
+    echo 'GRUB_GFXMODE=auto' >> /etc/default/grub
+    echo 'GRUB_DISABLE_OS_PROBER=false' >> /etc/default/grub
+fi
 exit 0
 HELPER
 chmod +x /usr/share/calamares/helpers/calamares-bootloader-config

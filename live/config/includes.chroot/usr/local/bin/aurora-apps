@@ -1,0 +1,23 @@
+#!/bin/bash
+# Loja Aurora: instala apps populares (Steam, Discord, Spotify...) pelo Flathub.
+if ! command -v flatpak >/dev/null; then
+    echo "Instalando o Flatpak..."; sudo apt-get update && sudo apt-get install -y flatpak
+fi
+sel=$(zenity --list --checklist --width=540 --height=440 --title="Loja Aurora" \
+    --text="Marque o que você quer instalar (precisa de internet):" \
+    --column="" --column="Programa" --column="ID" --hide-column=3 --print-column=3 --separator=" " \
+    FALSE "Steam (jogos)" com.valvesoftware.Steam \
+    FALSE "Heroic Games Launcher (Epic e GOG)" com.heroicgameslauncher.hgl \
+    FALSE "Lutris (jogos de Windows)" net.lutris.Lutris \
+    FALSE "Discord" com.discordapp.Discord \
+    FALSE "Spotify" com.spotify.Client \
+    FALSE "OBS Studio (gravar e transmitir)" com.obsproject.Studio \
+    FALSE "Telegram" org.telegram.desktop \
+    FALSE "Google Chrome" com.google.Chrome \
+    FALSE "Visual Studio Code" com.visualstudio.code \
+    FALSE "Kdenlive (edição de vídeo)" org.kde.kdenlive) || exit 0
+[ -n "$sel" ] || exit 0
+sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+# shellcheck disable=SC2086
+sudo flatpak install -y flathub $sel
+echo; read -r -p "Pronto! Aperte Enter para fechar." _

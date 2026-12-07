@@ -21,6 +21,23 @@ sistema de build reproduzível (`live-build`).
 
 ---
 
+## Novidades da versão 2.0
+
+- 4 papéis de parede (Aurora, Nebulosa, Oceano, Pôr do sol) e um seletor no menu
+- Tema do GRUB com a identidade do Aurora e detecção automática do Windows (dual boot)
+- Loja Aurora: Steam, Heroic, Lutris, Discord, Spotify, OBS, Telegram, Chrome, VS Code e Kdenlive via Flathub
+- Mais programas na edição completa: GIMP, Inkscape, Thunderbird, Transmission, Timeshift (backup), Baobab, BleachBit, Geany, ferramentas de desenvolvimento, impressão e Bluetooth
+- Notificações escuras, sombras de janela e cursor Breeze (quando disponíveis)
+
+## Edições: completa x leve
+
+Mude uma palavra no `config.env`:
+
+| `EDICAO=` | Tamanho da ISO | O que tem |
+|-----------|----------------|-----------|
+| `completa` (padrão) | ~2,5 a 3 GB | LibreOffice, VLC, Git, visualizadores, fontes extras |
+| `leve` | ~1 GB | Só o essencial. Depois de instalar, use **Instalar programas extras** no menu |
+
 ## 1. Compilar a ISO
 
 Você precisa de um Linux (Debian/Ubuntu) com ~15 GB livres e internet.

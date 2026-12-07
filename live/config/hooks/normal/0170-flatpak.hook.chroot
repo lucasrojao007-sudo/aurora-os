@@ -1,0 +1,9 @@
+#!/bin/bash
+# Liga o Flathub (Steam, Discord, Spotify...), se o Flatpak foi instalado.
+# shellcheck disable=SC1091
+. /usr/lib/aurora/build.env
+[ "${EDICAO:-completa}" = "completa" ] || exit 0
+command -v flatpak >/dev/null || exit 0
+flatpak remote-add --system --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo \
+    || echo "AVISO: Flathub será ligado no primeiro uso da Loja Aurora"
+exit 0

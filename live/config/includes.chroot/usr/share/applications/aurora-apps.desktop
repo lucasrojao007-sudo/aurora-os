@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Loja Aurora (Steam, Discord...)
+Comment=Instala apps populares pelo Flathub
+Icon=system-software-install
+Exec=aurora-apps
+Terminal=true
+Categories=System;Settings;

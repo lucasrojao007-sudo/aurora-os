@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Instalar programas extras
+Comment=Baixa LibreOffice, VLC, Git e fontes extras (precisa de internet)
+Icon=system-software-install
+Exec=sh -c 'sudo apt-get update && sudo apt-get install -y libreoffice-writer libreoffice-calc libreoffice-impress libreoffice-gtk3 libreoffice-l10n-pt-br vlc git p7zip-full atril ristretto xfce4-taskmanager gvfs-backends fonts-noto-core; echo; read -p "Pronto! Aperte Enter para fechar." x'
+Terminal=true
+Categories=System;Settings;

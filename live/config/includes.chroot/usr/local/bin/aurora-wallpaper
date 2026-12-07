@@ -1,0 +1,18 @@
+#!/bin/bash
+# Escolhe o papel de parede da área de trabalho.
+D=/usr/share/backgrounds/aurora
+args=(); first=1
+for f in "$D"/*.svg; do
+    n=$(basename "$f" .svg)
+    if [ $first = 1 ]; then args+=(TRUE "${n^}" "$f"); first=0; else args+=(FALSE "${n^}" "$f"); fi
+done
+WP=$(zenity --list --radiolist --title="Papel de parede" --text="Escolha o fundo:" \
+    --column="" --column="Nome" --column="Arquivo" --hide-column=3 --print-column=3 \
+    --width=380 --height=340 "${args[@]}") || exit 0
+set_wp() {
+    xfconf-query -c xfce4-desktop -p "$1/last-image" -n -t string -s "$WP" 2>/dev/null
+    xfconf-query -c xfce4-desktop -p "$1/image-style" -n -t int -s 5 2>/dev/null
+}
+for p in $(xfconf-query -c xfce4-desktop -l 2>/dev/null | grep 'last-image$'); do set_wp "${p%/last-image}"; done
+for m in $(xrandr --query 2>/dev/null | awk '/ connected/{print $1}'); do set_wp "/backdrop/screen0/monitor$m/workspace0"; done
+xfdesktop --reload 2>/dev/null

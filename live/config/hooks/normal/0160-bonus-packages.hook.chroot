@@ -1,0 +1,15 @@
+#!/bin/bash
+# Edição completa: instala os extras. Se algum pacote não existir, segue sem ele.
+# shellcheck disable=SC1091
+. /usr/lib/aurora/build.env
+[ "${EDICAO:-completa}" = "completa" ] || exit 0
+export DEBIAN_FRONTEND=noninteractive
+apt-get update -qq || true
+mapfile -t PK < <(grep -vE '^\s*(#|$)' /usr/lib/aurora/bonus-packages.txt)
+if ! apt-get install -y -qq --no-install-recommends "${PK[@]}"; then
+    echo "AVISO: instalação em bloco falhou, tentando um a um"
+    for p in "${PK[@]}"; do
+        apt-get install -y -qq --no-install-recommends "$p" || echo "AVISO: $p indisponível"
+    done
+fi
+exit 0

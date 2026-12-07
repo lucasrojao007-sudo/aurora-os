@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Trocar papel de parede
+Comment=Escolha entre os fundos do Aurora
+Icon=preferences-desktop-wallpaper
+Exec=aurora-wallpaper
+Terminal=false
+Categories=Settings;DesktopSettings;

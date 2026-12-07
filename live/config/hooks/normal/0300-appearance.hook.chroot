@@ -8,6 +8,7 @@ mkdir -p "$X" /etc/skel/.config/xfce4/terminal
 GTK=Adwaita-dark; WM=Default; ICON=Adwaita; FONT="DejaVu Sans"; MONO="DejaVu Sans Mono"
 if [ -d /usr/share/themes/Greybird-dark ]; then GTK=Greybird-dark; [ -d /usr/share/themes/Greybird-dark/xfwm4 ] && WM=Greybird-dark; fi
 [ -d /usr/share/icons/Papirus-Dark ] && ICON=Papirus-Dark
+CURSOR=Adwaita; [ -d /usr/share/icons/breeze_cursors ] && CURSOR=breeze_cursors
 [ -n "$(find /usr/share/fonts -iname 'Inter*' 2>/dev/null | head -1)" ] && FONT="Inter"
 [ -n "$(find /usr/share/fonts -iname 'JetBrainsMono*' 2>/dev/null | head -1)" ] && MONO="JetBrains Mono"
 echo "Aparência: gtk=$GTK wm=$WM icones=$ICON fonte=$FONT mono=$MONO"
@@ -22,7 +23,7 @@ cat > "$X/xsettings.xml" <<XML
   <property name="Gtk" type="empty">
     <property name="FontName" type="string" value="$FONT 10"/>
     <property name="MonospaceFontName" type="string" value="$MONO 10"/>
-    <property name="CursorThemeName" type="string" value="Adwaita"/>
+    <property name="CursorThemeName" type="string" value="$CURSOR"/>
   </property>
   <property name="Xft" type="empty">
     <property name="Antialias" type="int" value="1"/>
@@ -41,6 +42,11 @@ cat > "$X/xfwm4.xml" <<XML
     <property name="title_font" type="string" value="$FONT Bold 10"/>
     <property name="title_alignment" type="string" value="left"/>
     <property name="button_layout" type="string" value="O|HMC"/>
+    <property name="use_compositing" type="bool" value="true"/>
+    <property name="shadow_opacity" type="int" value="70"/>
+    <property name="show_dock_shadow" type="bool" value="true"/>
+    <property name="show_frame_shadow" type="bool" value="true"/>
+    <property name="popup_opacity" type="int" value="100"/>
   </property>
 </channel>
 XML
@@ -77,6 +83,15 @@ LD
 find /etc/xdg -name xfce4-desktop.xml 2>/dev/null | while read -r f; do
     sed -i -E '/name="last-image"/ s|value="[^"]*"|value="/usr/share/backgrounds/aurora/aurora.svg"|' "$f"
 done
+
+cat > "$X/xfce4-notifyd.xml" <<XML
+<?xml version="1.0" encoding="UTF-8"?>
+<channel name="xfce4-notifyd" version="1.0">
+  <property name="theme" type="string" value="Smoke"/>
+  <property name="notify-location" type="uint" value="3"/>
+  <property name="initial-opacity" type="double" value="0.92"/>
+</channel>
+XML
 
 # terminal: prompt colorido, atalhos e comando "sobre"
 cat >> /etc/skel/.bashrc <<'RC'

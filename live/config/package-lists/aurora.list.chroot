@@ -2,7 +2,14 @@
 live-boot
 live-config
 live-config-systemd
+user-setup
 sudo
+adduser
+libpam-systemd
+dbus-user-session
+accountsservice
+dconf-gsettings-backend
+at-spi2-core
 locales
 console-setup
 keyboard-configuration

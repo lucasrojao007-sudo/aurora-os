@@ -50,6 +50,7 @@ mkdir -p "$(dirname "$ENVF")"
     printf 'OS_NAME=%q\n'    "$OS_NAME"
     printf 'OS_ID=%q\n'      "$OS_ID"
     printf 'OS_VERSION=%q\n' "$OS_VERSION"
+    printf 'EDICAO=%q\n'    "${EDICAO:-completa}"
 } > "$ENVF"
 
 # ---------- opcional: VirtualBox Guest Additions ----------
@@ -60,8 +61,17 @@ else
     rm -f "$VBL"
 fi
 
+# ---------- edição completa x leve ----------
+EXL="live/config/package-lists/extras.list.chroot"
+case "${EDICAO:-completa}" in
+    completa) cp "${EXL}.optional" "$EXL" ;;
+    leve)     rm -f "$EXL" ;;
+    *) echo "ERRO: EDICAO deve ser 'completa' ou 'leve' (config.env)" >&2; exit 1 ;;
+esac
+echo ">> Edição: ${EDICAO}"
+
 # ---------- build ----------
-export OS_NAME OS_ID OS_VERSION DEBIAN_SUITE MIRROR LOCALE KEYBOARD TIMEZONE LIVE_USER
+export EDICAO OS_NAME OS_ID OS_VERSION DEBIAN_SUITE MIRROR LOCALE KEYBOARD TIMEZONE LIVE_USER
 cd live
 lb clean --purge >/dev/null 2>&1 || true
 lb config
@@ -75,7 +85,7 @@ if [ -z "$ISO_SRC" ]; then
     echo "ERRO: a ISO não foi gerada. Veja live/build.log" >&2
     exit 1
 fi
-ISO_OUT="out/${OS_ID}-${OS_VERSION}-amd64-$(date +%Y%m%d).iso"
+ISO_OUT="out/${OS_ID}-${OS_VERSION}-${EDICAO}-amd64-$(date +%Y%m%d).iso"
 mv "$ISO_SRC" "$ISO_OUT"
 ( cd out && sha256sum "$(basename "$ISO_OUT")" > "$(basename "$ISO_OUT").sha256" )
 
