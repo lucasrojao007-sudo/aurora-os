@@ -1,0 +1,14 @@
+#!/bin/bash
+# Reduz o tamanho da ISO: sem documentação extra, man pages e traduções que
+# não usamos (mantém pt_BR/pt/en e os arquivos de licença).
+find /usr/share/doc -type f ! -name copyright -delete 2>/dev/null
+find /usr/share/doc -type l -delete 2>/dev/null
+find /usr/share/doc -type d -empty -delete 2>/dev/null
+rm -rf /usr/share/man/* /usr/share/info/* /usr/share/lintian /usr/share/bug 2>/dev/null
+for d in /usr/share/locale/*; do
+    case "$(basename "$d")" in
+        pt_BR|pt|en|en_GB|locale.alias) ;;
+        *) rm -rf "$d" ;;
+    esac
+done
+exit 0

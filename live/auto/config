@@ -19,5 +19,7 @@ lb config noauto \
     --image-name "${OS_ID}-${OS_VERSION}" \
     --memtest none \
     --apt-indices false \
+    --apt-recommends false \
+    --chroot-squashfs-compression-type xz \
     --bootappend-live "boot=live components quiet locales=${LOCALE} keyboard-layouts=${KEYBOARD} timezone=${TIMEZONE} username=${LIVE_USER} user-fullname=Aurora hostname=${OS_ID}" \
     "${@}"

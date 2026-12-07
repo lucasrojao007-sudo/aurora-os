@@ -7,38 +7,46 @@ locales
 console-setup
 keyboard-configuration
 tzdata
+fontconfig
 
 # ===== Desktop (XFCE: leve, rápido em VM) =====
 xserver-xorg
 x11-xserver-utils
 dbus-x11
+libgl1-mesa-dri
 xfce4
 xfce4-terminal
 xfce4-whiskermenu-plugin
 xfce4-power-manager
 xfce4-screenshooter
-xfce4-taskmanager
 xfce4-pulseaudio-plugin
+xfce4-notifyd
 thunar
 thunar-volman
 thunar-archive-plugin
 gvfs
-gvfs-backends
 gvfs-fuse
+udisks2
+polkitd
+pkexec
 mousepad
-ristretto
-atril
 file-roller
 lightdm
 lightdm-gtk-greeter
 librsvg2-common
+librsvg2-bin
+libglib2.0-bin
+libgtk-3-bin
 adwaita-icon-theme
+gnome-themes-extra
 xdg-user-dirs
 xdg-utils
+zenity
 
 # ===== Rede e áudio =====
 network-manager
 network-manager-gnome
+wpasupplicant
 pipewire-audio
 wireplumber
 pavucontrol
@@ -46,21 +54,20 @@ pavucontrol
 # ===== Aplicativos =====
 firefox-esr
 firefox-esr-l10n-pt-br
-fonts-noto
+fonts-dejavu-core
+fonts-liberation2
 fonts-noto-color-emoji
-fonts-dejavu
 gparted
+synaptic
 
 # ===== Ferramentas =====
 curl
 wget
-git
 nano
 htop
 bash-completion
 unzip
 zip
-p7zip-full
 rsync
 less
 ca-certificates
@@ -92,32 +99,14 @@ exfatprogs
 lvm2
 cryptsetup
 
-# ===== Integração com máquinas virtuais =====
-# QEMU/KVM, virt-manager, GNOME Boxes, Proxmox
-qemu-guest-agent
-spice-vdagent
-# VMware Workstation/Player/Fusion/ESXi
-open-vm-tools
-open-vm-tools-desktop
-# Hyper-V
-hyperv-daemons
-# (VirtualBox: o kernel já traz vboxguest/vmwgfx; Guest Additions opcionais
-#  via INCLUDE_VBOX_GUEST=1 em config.env)
-
-# ===== Aurora 1.1: visual, conforto e segurança =====
-gnome-themes-extra
-librsvg2-bin
-zenity
-xfce4-notifyd
-synaptic
+# ===== Estabilidade e segurança =====
 earlyoom
 zram-tools
 ufw
 
-# ===== Aurora 1.1: aplicativos do dia a dia =====
-libreoffice-writer
-libreoffice-calc
-libreoffice-impress
-libreoffice-gtk3
-libreoffice-l10n-pt-br
-vlc
+# ===== Integração com máquinas virtuais =====
+qemu-guest-agent
+spice-vdagent
+open-vm-tools
+open-vm-tools-desktop
+hyperv-daemons

@@ -2,7 +2,7 @@
 # Pacotes de visual: se algum não existir no repositório, o build continua.
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -qq || true
-for p in greybird-gtk-theme papirus-icon-theme fonts-inter fonts-jetbrains-mono; do
-    apt-get install -y -qq "$p" || echo "AVISO: pacote opcional $p indisponível, seguindo sem ele"
+for p in greybird-gtk-theme papirus-icon-theme fonts-inter fonts-jetbrains-mono lxpolkit; do
+    apt-get install -y -qq --no-install-recommends "$p" || echo "AVISO: pacote opcional $p indisponível, seguindo sem ele"
 done
 exit 0

@@ -5,11 +5,11 @@ chmod +x /usr/local/bin/aurora-* 2>/dev/null || true
 X=/etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml
 mkdir -p "$X" /etc/skel/.config/xfce4/terminal
 
-GTK=Adwaita-dark; WM=Default; ICON=Adwaita; FONT="Noto Sans"; MONO="DejaVu Sans Mono"
+GTK=Adwaita-dark; WM=Default; ICON=Adwaita; FONT="DejaVu Sans"; MONO="DejaVu Sans Mono"
 if [ -d /usr/share/themes/Greybird-dark ]; then GTK=Greybird-dark; [ -d /usr/share/themes/Greybird-dark/xfwm4 ] && WM=Greybird-dark; fi
 [ -d /usr/share/icons/Papirus-Dark ] && ICON=Papirus-Dark
-fc-list : family 2>/dev/null | grep -qiE '^Inter(,|$)' && FONT="Inter"
-fc-list : family 2>/dev/null | grep -qi '^JetBrains Mono' && MONO="JetBrains Mono"
+[ -n "$(find /usr/share/fonts -iname 'Inter*' 2>/dev/null | head -1)" ] && FONT="Inter"
+[ -n "$(find /usr/share/fonts -iname 'JetBrainsMono*' 2>/dev/null | head -1)" ] && MONO="JetBrains Mono"
 echo "Aparência: gtk=$GTK wm=$WM icones=$ICON fonte=$FONT mono=$MONO"
 
 cat > "$X/xsettings.xml" <<XML

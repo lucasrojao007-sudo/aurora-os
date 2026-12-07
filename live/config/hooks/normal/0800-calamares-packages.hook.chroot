@@ -1,0 +1,30 @@
+#!/bin/bash
+# No fim da instalação o Calamares remove os pacotes do modo live. A lista do
+# Debian cita pacotes que não existem nesta ISO e o apt (sem índices) falha com
+# erro 100. Aqui geramos a lista só com o que está de fato instalado.
+set -u
+CONF=/etc/calamares/modules/packages.conf
+[ -d /etc/calamares/modules ] || exit 0
+
+KEEP=()
+for p in live-boot live-boot-doc live-config live-config-doc live-config-systemd \
+         live-tools live-task-localisation live-task-recommended calamares-settings-debian; do
+    if dpkg-query -W -f='${Status}' "$p" 2>/dev/null | grep -q 'install ok installed'; then
+        KEEP+=("$p")
+    fi
+done
+
+{
+    echo "---"
+    echo "backend: apt"
+    echo "update_db: false"
+    if [ "${#KEEP[@]}" -gt 0 ]; then
+        echo "operations:"
+        echo "  - remove:"
+        for p in "${KEEP[@]}"; do echo "      - $p"; done
+    else
+        echo "operations: []"
+    fi
+} > "$CONF"
+echo "packages.conf gerado:"; cat "$CONF"
+exit 0

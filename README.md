@@ -103,7 +103,7 @@ na lista. Quer GNOME no lugar do XFCE? Troque os pacotes de desktop por
 - Terminal com paleta própria, prompt colorido e o comando `sobre`
 - Boas-vindas ao entrar no modo live, com botão "Instalar agora"
 - Firefox sem tela de primeira execução, abrindo a página de boas-vindas do Aurora
-- LibreOffice (Writer, Calc, Impress) e VLC; Loja de programas (Synaptic)
+- Loja de programas (Synaptic). LibreOffice e VLC ficam de fora para a ISO ser leve (~1 GB): instale depois com `sudo apt install libreoffice vlc`
 - Firewall (ufw), zram e earlyoom ligados: melhor desempenho com pouca memória
 - Pacotes de visual são opcionais: se um sumir do repositório, o build continua
 
